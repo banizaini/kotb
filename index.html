@@ -3,138 +3,159 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Koku | SMKA Tok Bachok</title>
+    <title>Sistem Dashboard Koku | SMKA Tok Bachok</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+
     <style>
-        @keyframes float {
-            0% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(5deg); }
-            100% { transform: translateY(0px) rotate(0deg); }
+        .geo-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; background-color: #0f172a; overflow: hidden;
         }
-        .geo-shape {
-            position: absolute;
-            z-index: -1;
-            filter: blur(80px);
-            opacity: 0.4;
-            animation: float 10s infinite ease-in-out;
+        .shape {
+            position: absolute; filter: blur(70px); opacity: 0.3; animation: move 15s infinite alternate;
         }
-        .glass-card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        @keyframes move {
+            from { transform: translate(0,0) scale(1); }
+            to { transform: translate(50px, 100px) scale(1.2); }
         }
-        .glass-card:hover {
-            transform: translateY(-5px);
-            background: rgba(255, 255, 255, 0.15);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
-        .btn-interact:active {
-            transform: scale(0.95);
-        }
-        body {
-            background-color: #0f172a;
-            color: white;
-            overflow-x: hidden;
+        .active-tab {
+            border-bottom: 4px solid #34d399;
+            background: rgba(52, 211, 153, 0.1);
         }
     </style>
 </head>
-<body class="min-h-screen font-sans">
+<body class="text-slate-200">
 
-    <div class="geo-shape bg-blue-600 w-96 h-96 top-[-10%] left-[-10%] rounded-full"></div>
-    <div class="geo-shape bg-emerald-500 w-[500px] h-[500px] bottom-[-10%] right-[-10%] rounded-3xl" style="animation-delay: -2s;"></div>
-    <div class="geo-shape bg-purple-600 w-72 h-72 top-[40%] right-[20%] rounded-full" style="animation-delay: -5s;"></div>
+    <div class="geo-bg">
+        <div class="shape bg-blue-600 w-96 h-96 -top-20 -left-20"></div>
+        <div class="shape bg-emerald-600 w-80 h-80 bottom-0 right-0"></div>
+    </div>
 
-    <div class="container mx-auto px-4 py-8">
-        <header class="text-center mb-12">
-            <h1 class="text-4xl md:text-5xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">
-                DASHBOARD KOKURIKULUM
-            </h1>
-            <p class="mt-2 text-slate-400 tracking-widest uppercase text-sm">SMKA Tok Bachok</p>
-        </header>
+    <div class="container mx-auto px-4 py-10 max-w-6xl">
+        <div class="text-center mb-10">
+            <h1 class="text-4xl font-black tracking-tighter text-white">SMKA TOK BACHOK</h1>
+            <p class="text-emerald-400 font-bold tracking-[0.2em] text-sm">DASHBOARD PENGURUSAN KOKURIKULUM</p>
+        </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-            <div class="glass-card p-6 rounded-2xl flex items-center space-x-4">
-                <div class="p-4 bg-blue-500/20 rounded-xl"><i class="fas fa-users text-2xl text-blue-400"></i></div>
-                <div>
-                    <p class="text-slate-400 text-sm">Jumlah Ahli (Semua)</p>
-                    <h2 class="text-3xl font-bold" id="total-ahli">1,240</h2>
-                </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div class="glass p-6 rounded-3xl text-center">
+                <p class="text-xs text-slate-400 uppercase">Status Sistem</p>
+                <p class="text-xl font-bold text-emerald-400">AKTIF / LIVE</p>
             </div>
-            <div class="glass-card p-6 rounded-2xl flex items-center space-x-4">
-                <div class="p-4 bg-emerald-500/20 rounded-xl"><i class="fas fa-medal text-2xl text-emerald-400"></i></div>
-                <div>
-                    <p class="text-slate-400 text-sm">Unit Aktif</p>
-                    <h2 class="text-3xl font-bold">45</h2>
-                </div>
+            <div class="glass p-6 rounded-3xl text-center">
+                <p class="text-xs text-slate-400 uppercase">Tahun</p>
+                <p class="text-xl font-bold">2024 / 2025</p>
             </div>
-            <div class="glass-card p-6 rounded-2xl flex items-center space-x-4">
-                <div class="p-4 bg-purple-500/20 rounded-xl"><i class="fas fa-chart-line text-2xl text-purple-400"></i></div>
-                <div>
-                    <p class="text-slate-400 text-sm">Purata Kehadiran</p>
-                    <h2 class="text-3xl font-bold">94%</h2>
-                </div>
+            <div class="glass p-6 rounded-3xl text-center">
+                <p class="text-xs text-slate-400 uppercase">Kemaskini Terakhir</p>
+                <p class="text-xl font-bold" id="last-update">-</p>
             </div>
         </div>
 
-        <nav class="flex flex-wrap justify-center gap-4 mb-10">
-            <button onclick="switchUnit('uniform')" class="btn-interact glass-card px-8 py-4 rounded-full font-bold flex items-center gap-2 hover:border-blue-400 group focus:ring-2 ring-blue-500">
-                <i class="fas fa-shield-halved group-hover:text-blue-400"></i> BADAN BERUNIFORM
+        <div class="flex flex-col md:flex-row gap-4 mb-8">
+            <button onclick="muatData('uniform')" id="btn-uniform" class="flex-1 glass p-5 rounded-2xl font-bold hover:scale-105 transition-all duration-300">
+                <i class="fas fa-shield-alt mb-2 text-blue-400 block"></i> BADAN BERUNIFORM
             </button>
-            <button onclick="switchUnit('kelab')" class="btn-interact glass-card px-8 py-4 rounded-full font-bold flex items-center gap-2 hover:border-emerald-400 group focus:ring-2 ring-emerald-500">
-                <i class="fas fa-users-gear group-hover:text-emerald-400"></i> KELAB & PERSATUAN
+            <button onclick="muatData('kelab')" id="btn-kelab" class="flex-1 glass p-5 rounded-2xl font-bold hover:scale-105 transition-all duration-300">
+                <i class="fas fa-users mb-2 text-emerald-400 block"></i> KELAB & PERSATUAN
             </button>
-            <button onclick="switchUnit('sukan')" class="btn-interact glass-card px-8 py-4 rounded-full font-bold flex items-center gap-2 hover:border-purple-400 group focus:ring-2 ring-purple-500">
-                <i class="fas fa-volleyball group-hover:text-purple-400"></i> SUKAN & PERMAINAN
+            <button onclick="muatData('sukan')" id="btn-sukan" class="flex-1 glass p-5 rounded-2xl font-bold hover:scale-105 transition-all duration-300">
+                <i class="fas fa-running mb-2 text-purple-400 block"></i> SUKAN & PERMAINAN
             </button>
-        </nav>
+        </div>
 
-        <main id="content-area" class="glass-card p-8 rounded-3xl min-h-[400px]">
-            <div class="flex flex-col items-center justify-center h-full text-slate-500 italic">
-                <i class="fas fa-mouse-pointer text-4xl mb-4"></i>
-                <p>Sila pilih unit di atas untuk melihat data</p>
+        <div class="glass rounded-3xl overflow-hidden min-h-[500px]">
+            <div id="loading" class="hidden p-20 text-center">
+                <i class="fas fa-circle-notch fa-spin text-4xl text-emerald-400 mb-4"></i>
+                <p>Menyinkron data dari Google Sheets...</p>
             </div>
-        </main>
+            
+            <div id="data-display" class="p-6 md:p-10">
+                <div class="text-center py-20 opacity-50">
+                    <i class="fas fa-arrow-up text-5xl mb-4"></i>
+                    <p class="text-xl">Sila pilih unit untuk paparan senarai ahli</p>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>
-        function switchUnit(unit) {
-            const content = document.getElementById('content-area');
+        // MASUKKAN LINK CSV ANDA DI SINI
+        const csvLinks = {
+            uniform: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRE3DVs89VDHagq8kC0eBI4xnhlKVVvx9vIwcsamP6oWxLcRzpaNEtaQceDVMvOdA/pub?output=csv',
+            kelab: 'LINK_CSV_TAB_KELAB',
+            sukan: 'LINK_CSV_TAB_SUKAN'
+        };
+
+        async function muatData(unit) {
+            const display = document.getElementById('data-display');
+            const loading = document.getElementById('loading');
             
-            // Efek transisi mudah
-            content.style.opacity = '0';
-            
-            setTimeout(() => {
-                let unitName = unit.toUpperCase().replace('_', ' ');
-                content.innerHTML = `
-                    <div class="flex justify-between items-center mb-6">
-                        <h2 class="text-2xl font-bold text-white border-l-4 border-blue-500 pl-4">${unitName}</h2>
-                        <div class="relative">
-                            <input type="text" placeholder="Cari ahli..." class="bg-slate-800/50 border border-slate-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 ring-blue-500">
+            // Set butang aktif
+            document.querySelectorAll('button').forEach(b => b.classList.remove('active-tab'));
+            document.getElementById('btn-' + unit).classList.add('active-tab');
+
+            display.classList.add('hidden');
+            loading.classList.remove('hidden');
+
+            // Gunakan PapaParse untuk tarik data
+            Papa.parse(csvLinks[unit], {
+                download: true,
+                header: true,
+                complete: function(results) {
+                    const data = results.data;
+                    let tableHTML = `
+                        <div class="mb-6 flex justify-between items-end">
+                            <h2 class="text-3xl font-black uppercase">${unit.replace('_', ' ')}</h2>
+                            <p class="text-emerald-400 font-bold">JUMLAH: ${data.length} AHLI</p>
                         </div>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left">
-                            <thead class="text-slate-400 border-b border-slate-700">
-                                <tr>
-                                    <th class="p-4">Nama Ahli</th>
-                                    <th class="p-4">Kelas</th>
-                                    <th class="p-4">Kelab Spesifik</th>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left">
+                                <thead class="border-b border-slate-700 text-slate-400">
+                                    <tr>
+                                        <th class="py-4 px-2">BIL</th>
+                                        <th class="py-4 px-2">NAMA MURID</th>
+                                        <th class="py-4 px-2 text-center">KELAS</th>
+                                        <th class="py-4 px-2">NAMA UNIT</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800">
+                    `;
+
+                    data.forEach((row, index) => {
+                        // Pastikan nama kolum (NAMA, KELAS, UNIT) sama dengan dalam Google Sheet anda
+                        if(row.NAMA) { 
+                            tableHTML += `
+                                <tr class="hover:bg-white/5 transition">
+                                    <td class="py-4 px-2 text-slate-500 text-sm">${index + 1}</td>
+                                    <td class="py-4 px-2 font-semibold text-white">${row.NAMA}</td>
+                                    <td class="py-4 px-2 text-center">${row.KELAS}</td>
+                                    <td class="py-4 px-2 text-emerald-400 text-sm">${row.UNIT}</td>
                                 </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-800">
-                                <tr class="hover:bg-white/5 transition-colors">
-                                    <td class="p-4">MOHD AMIRUL BIN ZAKARIA</td>
-                                    <td class="p-4">5 AL-BIRUNI</td>
-                                    <td class="p-4">KADET POLIS</td>
-                                </tr>
-                                </tbody>
-                        </table>
-                    </div>
-                `;
-                content.style.opacity = '1';
-            }, 300);
+                            `;
+                        }
+                    });
+
+                    tableHTML += `</tbody></table></div>`;
+                    display.innerHTML = tableHTML;
+                    
+                    loading.classList.add('hidden');
+                    display.classList.remove('hidden');
+                    document.getElementById('last-update').innerText = new Date().toLocaleTimeString();
+                },
+                error: function() {
+                    display.innerHTML = "<p class='text-center text-red-400 p-10'>Ralat: Sila pastikan link CSV betul dan Google Sheet telah di-Publish.</p>";
+                    loading.classList.add('hidden');
+                    display.classList.remove('hidden');
+                }
+            });
         }
     </script>
 </body>
